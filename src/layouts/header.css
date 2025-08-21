@@ -1,0 +1,260 @@
+header {
+  padding: 15px 15px 0 15px;
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 90px;
+  background: rgba(4, 4, 4, 1);
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3);
+  transition: width 0.3s ease;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  font-family: "Tajawal Regular";
+}
+
+header.expanded {
+  width: 250px;
+  background: rgba(4, 4, 4, 0.8);
+}
+
+.navbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding-top: 100px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  color: #fff;
+  text-decoration: none;
+  gap: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-item:not("search-item"):hover {
+  background-color: #232a3f;
+  transform: translateX(4px);
+  justify-content: flex-start;
+  border-radius: 8px;
+}
+
+header.expanded .nav-item {
+  justify-content: flex-start;
+}
+
+.nav-item.active {
+  background-color: #232a3f;
+  border-radius: 50%;
+  transition: all 0.1s ease;
+}
+
+header.expanded .nav-item.active {
+  border-radius: 8px;
+}
+
+.nav-item span {
+  opacity: 0;
+  display: none;
+  transition: opacity 0.3s ease;
+  align-items: center;
+}
+
+header.expanded .nav-item span {
+  opacity: 1;
+  display: flex;
+  padding-top: 2px;
+}
+
+.nav-icon {
+  width: 24px;
+  height: 24px;
+  transition: border-radius 0.5s ease;
+}
+
+/* Extra links at bottom */
+.extra-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.extra-links .extra {
+  display: flex;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+header.expanded .extra-links .extra {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Stagger animation */
+.extra-links .extra:nth-child(1) {
+  transition-delay: 0.05s;
+}
+.extra-links .extra:nth-child(2) {
+  transition-delay: 0.1s;
+}
+.extra-links .extra:nth-child(3) {
+  transition-delay: 0.15s;
+}
+
+/* Preserve extra-links appearance on hover/focus/active */
+.extra-links .extra:hover,
+.extra-links .extra:focus,
+.extra-links .extra:active {
+  background-color: transparent;
+  border-radius: 0;
+}
+
+/* Search item */
+.nav-item.search-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 14px;
+  color: #fff;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.nav-item.search-item img.nav-icon {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease;
+}
+
+.nav-item.search-item input {
+  width: 0;
+  opacity: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-size: 14px;
+  transition: width 0.3s ease, opacity 0.3s ease, margin-left 0.3s ease;
+  margin-left: 0;
+}
+
+header.expanded .nav-item.search-item {
+  justify-content: flex-start;
+  border-radius: 8px;
+}
+
+header.expanded .nav-item.search-item input {
+  width: 100%;
+  opacity: 1;
+}
+
+.nav-item.search-item.active {
+  background-color: #232a3f;
+}
+
+header.expanded .nav-item.search-item.active {
+  border-radius: 8px;
+}
+
+.search-item input {
+  display: none;
+}
+
+header.expanded .search-item input {
+  display: flex;
+  padding-top: 2px;
+}
+
+.nav-item.search-item:focus-within {
+  box-shadow: 0px 0px 5px #f5f5f6;
+  transition: background-color 0.3s ease;
+}
+
+.search-item {
+  padding: 7px 14px !important;
+}
+
+.nav-item.search-item input:focus {
+  outline: none;
+}
+header {
+  /* արդեն ունես width transition, ավելացնում ենք նաև background-color փոփոխությունների համար */
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.nav-item {
+  /* արդեն կա all 0.3s ease, որը ընդունելի է */
+  transition: all 0.3s ease, transform 0.3s ease;
+}
+
+.nav-item span {
+  transition: opacity 0.3s ease, transform 0.3s ease; /* ավելացնում ենք transform, եթե ուզում ենք slide effect */
+}
+
+.extra-links .extra {
+  transition: opacity 0.3s ease, transform 0.3s ease; /* արդեն կա */
+}
+
+.nav-item.search-item input {
+  transition: width 0.4s ease, opacity 0.4s ease, margin-left 0.4s ease; /* ավելի սահուն է դարձնում */
+}
+
+.nav-item.search-item:focus-within {
+  transition: box-shadow 0.4s ease, background-color 0.4s ease; /* ավելի սահուն է focus-ը */
+}
+
+.nav-item.active {
+  background-color: #232a3f;
+  border-radius: 50%;
+  transition: all 0.1s ease, border-radius 0.3s ease; /* <-- սա ավելացրինք */
+}
+
+header.expanded .nav-item.active {
+  border-radius: 8px;
+  transition: border-radius 0.3s ease; /* ավելի սահուն փոխվելը */
+}
+
+.navbar a:hover {
+  background-color: #8b8f99;
+  border-radius: 8px;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0); /* սկզբնական անտեսանելի */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 900; /* sidebar z-index 1000-ի տակ */
+}
+
+.overlay.active {
+  background: rgba(0, 0, 0, 0.5); /* փափուկ խավար ամբողջ էջի վրա */
+  opacity: 1;
+  pointer-events: auto; /* overlay-ի սեղմումը հնարավոր է */
+}

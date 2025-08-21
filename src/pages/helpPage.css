@@ -1,0 +1,42 @@
+.help-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  justify-content: center; 
+  text-align: center;
+  font-family: "Tajawal Regular";
+  color: #fff;
+  background-color: #111;
+  min-height: 100vh;
+  width: 100%;
+  position: absolute;
+  left: 0;
+}
+
+.help-container h1 {
+  font-size: 36px;
+}
+
+.help-container p {
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 600px; 
+}
+
+.help-methods {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.help-item h2 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.help-item p {
+  font-size: 17px;
+  max-width: 500px;
+}
